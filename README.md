@@ -4,8 +4,8 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 
 - **Download & Showcase:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/beta
 - **Privacy Policy:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/privacy
-- **Latest Beta:** `v1.6.0-beta` (`pokehorde-dps-v1.6.0-beta.zip`, `170754` bytes)
-- **SHA-256:** `54aac21007a28f4b158b6d43aa97ec0c3be6c88578735a60fbef3c3c6a7b6b1e`
+- **Latest Beta:** `v1.6.0-beta` (`pokehorde-dps-v1.6.0-beta.zip`, `172198` bytes)
+- **SHA-256:** `d2a47686270dad582b60d5d8c51b87499983bd282338e4dc98edaee9ca5d34f1`
 
 ## Features
 - **Expedition Boss DPS Meter**:
