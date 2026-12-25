@@ -4,8 +4,8 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 
 - **Download & Showcase:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/beta
 - **Privacy Policy:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/privacy
-- **Latest Beta:** `v1.5.1-beta` (`pokehorde-dps-v1.5.1-beta.zip`, `148005` bytes)
-- **SHA-256:** `79d83aee685a50b8203503b0e728a33d8321f3a83f5f9595ef3e54d880ba8437`
+- **Latest Beta:** `v1.6.0-beta` (`pokehorde-dps-v1.6.0-beta.zip`, `170754` bytes)
+- **SHA-256:** `54aac21007a28f4b158b6d43aa97ec0c3be6c88578735a60fbef3c3c6a7b6b1e`
 
 ## Features
 - **Expedition Boss DPS Meter**:
@@ -30,6 +30,19 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
   - Once-per-session notification when a favorited Pokémon is in the active rotation.
 - **5 Languages**: `EN`, `RU`, `ES`, `PT`, `DE`.
 
+## What's New in `v1.6.0-beta`
+- **Unified Responsive Expedition UI (PC, Tablet, Mobile Landscape)**:
+  - **Unified dock** (`Last Boss`, `Radar`, `α`) shown strictly inside Expeditions (hidden in town/lobby), with tactile 3D pills (`22px` height parity), gold active `Radar`/`Last Boss`, and red active `α` (neutral when off).
+  - **Desktop Vertical (default) & Horizontal toggle**: `142px` rounded-square dock right under the coins bar (`[Radar N] [α]` / `[Last Boss]`), `318px` detailed boss panel below (or shifts left on tight laptop viewports), plus live `⇄ / ⇅` switcher and `Popup → Settings` selector (`Layout: Auto | Desktop | Mobile`, `PC Boss View: Vertical | Horizontal`).
+  - **Compact Battle Capsule (`308×66 px`)**: fixed full-width multicolor HP bar with `5%` tick (zero jitter), clean `dmg · dps` (fixed `1.2k.0/s` formatting), share ring/percentage, inline `Radar` & `α`, and tap-to-expand.
+  - **2-Column Expanded Boss View (`676px`)**: slim plain `Power Fruit` chance line (`✓` / no chance), 4-row scrollable party list with `Others` as normal last row (`YOU` pinned below when ranked outside top 3), inline per-Pokémon sprite chips when `≥2` Pokémon dealt damage, floating `PNG / Text` share popover (`Escape` closes), and hidden PC keycaps on touch layouts (`Mobile` / `Tablet`).
+  - **Mobile Radar 3-Tab Sheet (`Map | Elites | ★`)**: tapping an elite/boss row or toast switches straight to `Map` and focuses it; header **Drop Rates** popover splits Wild drops by rarity (`C–U`, `Rare`, `Epic`) plus Alpha, Rare Elite, Zone Boss, and Raid Boss percentages.
+  - **Smart Toast Positioning**: top-center outside Expedition and on Vertical Desktop; bottom-center inside Expedition (`12px` Mobile/Tablet, `112px` Horizontal Desktop above the native bar).
+  - **Pointer-Events Dragging & First-Run Locale**: upgraded drag handling for touch devices and auto-detected initial `lang` (`RU/ES/PT/DE`, else `EN`).
+- **140/140 Custom Form Sprite Sync (`> 1025`)**: synced all PokéHorde custom form IDs against PokeAPI (**99 exact form sprites**, including `70905` Enamorus Therian → `10249`, plus **41 base-species fallbacks**).
+- **Alpha Arrow vs Shiny Arrow Polish**: softer red pulse (`aaPulseSoft`) for farm Alpha Arrow to stand apart from the bright gold-magenta Shiny Mega-DNA override.
+- **10 Distinct Party Colors**: expanded `PLAYER_COLORS` from 5 to 10 distinct colors for larger raids.
+
 ## What's New in `v1.5.1-beta`
 - **Radar Redesign**: Cropped Expedition map with zero wasted ocean, 22 minimal circular biome icon pins, and spotlight dimming on hover/search.
 - **Dead Zone Island & Teleporter NPC**: Added the real Dead Zone island (`[3170, 3150]`, clamped localized label) and a portal pin at the SE Mountain shore (`[3340, 2620]`) with a dashed route line and localized hover tooltip.
@@ -42,9 +55,10 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 - **Quick Radar Access**: Added **`Alt+R`** hotkey to toggle the Radar (ignored while typing in inputs) and made elite/favorite toast notifications clickable to jump straight to the Radar and focus the elite on the map.
 - **Unified Visual Theme & Readability**: Unified all 4 windows (`Popup`, `DPS HUD`, `Radar` + floating `Loot`/`Favorites` popovers, `Elite Toasts`) on the **3D Parchment** palette matching `pokehorde.com`, added a synced **Light / Dark** theme toggle in `Settings`, switched to crisp `Trebuchet MS / Segoe UI`, raised the minimum font size to `10.5px` everywhere, and upgraded all 22 biome hover/search highlights to smooth glowing silhouettes with full-area hit-testing matching the Dead Zone island.
 - **Cleanup & Fixes**: Removed dead `fetchBiomeSprites` code and 6 unused `i18n` keys across all 5 languages, aligned `worker.js` to `1.5.0`, fixed `screenState` in `elite-toast.js`, and added a passive read-only feature-flag watcher in `page-hook.js`.
+- **Alpha Arrow & Shiny Mega-DNA Alerts**: Added toggleable on-screen **Alpha Arrow** (`Alt+A`, Radar header & popup `Radar` tab, default **OFF**) pointing to the nearest un-killed den across all 25 dens (21 main + 4 Dead Zone at `[3170, 3150]`) with live distance & `LIVE` spawn-radius highlight (`≤30m`). Added passive `wo` bitmask tracking for shiny Mega-DNA ranks (`alfa`, `raro`, `jefe`, `mini`, `raid`) with shimmering **Shiny** toast alerts (species name, `Lv.`, `HP%`, distance, click-to-focus arrow) and updated **Loot** cards/tooltips to show `Shiny (last hit): +1 Mega DNA` on Alpha, Rare Elite, and Zone Boss.
 
 ## How to Install (30 seconds)
-1. Download **`pokehorde-dps-v1.5.1-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
+1. Download **`pokehorde-dps-v1.6.0-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
 2. Open `chrome://extensions` and enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder, then open `https://pokehorde.com`.
 
@@ -52,4 +66,3 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 - **100% unminified, readable JavaScript** inside `src/` (no obfuscation, no `eval`).
 - **Strictly read-only** (`pokehorde.com/*` only — never injects packets, never reads passwords, cookies, or Firebase tokens).
 - In the **Beta build**, anonymous *Skill Calibration Logs* start **ON** to calibrate DPS formulas faster; you can turn it **OFF in 1 click** inside the popup at any time.
-
