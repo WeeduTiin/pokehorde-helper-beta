@@ -4,8 +4,8 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 
 - **Download & Showcase:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/beta
 - **Privacy Policy:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/privacy
-- **Latest Beta:** `v1.6.1-beta` (`pokehorde-dps-v1.6.1-beta.zip`, `183277` bytes)
-- **SHA-256:** `744437de4e000aa3a0c58af3a92d45e12ad6509629dffb10396363954545cde4`
+- **Latest Beta:** `v1.6.1-beta` (`pokehorde-dps-v1.6.1-beta.zip`, `186471` bytes)
+- **SHA-256:** `2bbe6df9318c8a3fedbf00b353ddd56de7dcf475b5dddc5de87eb862ff44cc09`
 
 ## Features
 - **Expedition Boss DPS Meter**:
@@ -44,6 +44,9 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
   - Restored per-player slim damage bars in the **Vertical Desktop compact card (`318px`)** and expanded the **Horizontal / Mobile compact capsule to `356×76px`** for comfortable breathing room around the HP bar and buff pills.
 - **New In-Game Dark Theme (`Midnight Navy`)**:
   - Updated all surfaces (`widget-shell.js`, `overlay.js`, `radar-overlay.js`, `popup.css`) to match `pokehorde.com`'s new `html.theme-dark` palette (`#232e54 → #1b2443`, slate-blue border `#5a689e`, parchment ink `#efe3c4`, muted `#a9b6e3`, gold active `#ffe98a → #ffd23f`), plus improved `.mini-stats` and `YOU` pill contrast in dark mode.
+- **Update Notifications & Telemetry Fixes**:
+  - Combined update alerts on a single 6h `versionCheckCache`: **`NEW`** toolbar badge (cleared on update), one-time in-game toast (18s, dismissible per version), and persistent clickable popup banner linking to `/beta` (Light & Dark theme + 5 locales).
+  - Fixed residual **Poison** DoT ticks dragging down single-projectile LMB `emaTick` calibration (`<0.55×` low-outlier guard) and stripped variant element suffixes (`+`, `~`) from `elem` while keeping exact `elemKey` skill lookup (`fairy+`, `fairy~`, `psychic+`).
 
 ## What's New in `v1.6.0-beta`
 - **Unified Responsive Expedition UI (PC, Tablet, Mobile Landscape)**:
