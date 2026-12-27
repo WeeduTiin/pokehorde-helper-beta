@@ -4,8 +4,8 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 
 - **Download & Showcase:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/beta
 - **Privacy Policy:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/privacy
-- **Latest Beta:** `v1.6.0-beta` (`pokehorde-dps-v1.6.0-beta.zip`, `172198` bytes)
-- **SHA-256:** `d2a47686270dad582b60d5d8c51b87499983bd282338e4dc98edaee9ca5d34f1`
+- **Latest Beta:** `v1.6.1-beta` (`pokehorde-dps-v1.6.1-beta.zip`, `183277` bytes)
+- **SHA-256:** `744437de4e000aa3a0c58af3a92d45e12ad6509629dffb10396363954545cde4`
 
 ## Features
 - **Expedition Boss DPS Meter**:
@@ -29,6 +29,21 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
   - Clean SVG crown sprites, optional Web Audio alert sound, and `Zone · Biome` display (no raw coordinates).
   - Once-per-session notification when a favorited Pokémon is in the active rotation.
 - **5 Languages**: `EN`, `RU`, `ES`, `PT`, `DE`.
+
+## What's New in `v1.6.1-beta`
+- **Expedition Patch `2026-12-26` (`app.min.js?v=e5eecb4cac`)**:
+  - Opened **Volcano** zone in Radar with 4 biomes (`Scorched`, `Basalt`, `Lava`, `Fumarole`), 5 new alpha dens (`25..29`), updated zone level ranges/types, and **Heatran** + **Galarian Articuno / Zapdos / Moltres** (`40144..40146`) sprite/type/weakness support.
+  - Updated **Drop Rates** popover to 7 cards: added **Heatran (Lv. 70, `1h`, `+30%` Horde Gold 5h, `Heatranita`)**, **Galarian Birds** (`Feather 100% (1 · 2 · 4)`, `Egg (2% shiny)` — Power Fruit removed per hotfix), and daily mini-boss bonus (`4 diff./day: +1 Candy`).
+  - Automatically hides the native in-game Lv.85 Radar while PokéHorde Helper Radar/Expedition dock is active.
+  - Fixed `ExpHabMas` variant indexing (`+`, `+a`, `+t`, `~`) and localized non-damage skill detection in `page-hook.js`.
+- **Boss Stun & Elemental Combo Support**:
+  - Tracks boss stun breaks (`rp`/`jp`, `k: 'roto'`) for **`+25%` (4s)** and applies `×1.25` compensation in `_activeBuffMultiplier` so Raid stun ticks don't skew LMB/skill attribution.
+  - Added lightweight live tracker for **Heatran** and **Galarian Birds** with draining progress-bar pills: amber **broken-shield stun** (`+25%`), unified **teal combo** (`+20%`), and dashed activation **mark prompts** (`→ Electric / Rock·Fighting / Fire / Psychic`, dimmed when you placed the mark).
+- **Compact Boss HUD Fixes & Polish**:
+  - Fixed duplicated `Radar` / `α` buttons inside the vertical desktop compact boss bar and added an explicit **`⤢` expand button** in all compact modes.
+  - Restored per-player slim damage bars in the **Vertical Desktop compact card (`318px`)** and expanded the **Horizontal / Mobile compact capsule to `356×76px`** for comfortable breathing room around the HP bar and buff pills.
+- **New In-Game Dark Theme (`Midnight Navy`)**:
+  - Updated all surfaces (`widget-shell.js`, `overlay.js`, `radar-overlay.js`, `popup.css`) to match `pokehorde.com`'s new `html.theme-dark` palette (`#232e54 → #1b2443`, slate-blue border `#5a689e`, parchment ink `#efe3c4`, muted `#a9b6e3`, gold active `#ffe98a → #ffd23f`), plus improved `.mini-stats` and `YOU` pill contrast in dark mode.
 
 ## What's New in `v1.6.0-beta`
 - **Unified Responsive Expedition UI (PC, Tablet, Mobile Landscape)**:
@@ -58,7 +73,7 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 - **Alpha Arrow & Shiny Mega-DNA Alerts**: Added toggleable on-screen **Alpha Arrow** (`Alt+A`, Radar header & popup `Radar` tab, default **OFF**) pointing to the nearest un-killed den across all 25 dens (21 main + 4 Dead Zone at `[3170, 3150]`) with live distance & `LIVE` spawn-radius highlight (`≤30m`). Added passive `wo` bitmask tracking for shiny Mega-DNA ranks (`alfa`, `raro`, `jefe`, `mini`, `raid`) with shimmering **Shiny** toast alerts (species name, `Lv.`, `HP%`, distance, click-to-focus arrow) and updated **Loot** cards/tooltips to show `Shiny (last hit): +1 Mega DNA` on Alpha, Rare Elite, and Zone Boss.
 
 ## How to Install (30 seconds)
-1. Download **`pokehorde-dps-v1.6.0-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
+1. Download **`pokehorde-dps-v1.6.1-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
 2. Open `chrome://extensions` and enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder, then open `https://pokehorde.com`.
 
