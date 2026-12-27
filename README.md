@@ -4,8 +4,8 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 
 - **Download & Showcase:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/beta
 - **Privacy Policy:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/privacy
-- **Latest Beta:** `v1.6.2-beta` (`pokehorde-dps-v1.6.2-beta.zip`, `188465` bytes)
-- **SHA-256:** `e1f102d70a826e082705de4ce03b31bed6e6fbd1f55a13ea1aeaab91d4aaf4e7`
+- **Latest Beta:** `v1.6.3-beta` (`pokehorde-dps-v1.6.3-beta.zip`, `191868` bytes)
+- **SHA-256:** `d569ec5f00af22bb993242245ac80c1625e058f1139396c146b1d11bc7142a75`
 
 ## Features
 - **Expedition Boss DPS Meter**:
@@ -29,6 +29,18 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
   - Clean SVG crown sprites, optional Web Audio alert sound, and `Zone · Biome` display (no raw coordinates).
   - Once-per-session notification when a favorited Pokémon is in the active rotation.
 - **5 Languages**: `EN`, `RU`, `ES`, `PT`, `DE`.
+
+## What's New in `v1.6.3-beta`
+- **3 Independent On-Screen Arrows**:
+  - **Pink Shiny Arrow (`✦`, `88px`)** — **always active** inside Expeditions for **all** live shinies (both regular wild spawns and Mega-DNA boss/alpha/elite ranks, showing `· DNA` on eligible ranks).
+  - **Yellow Favorite Arrow (`★`, `112px`)** — points to the nearest live wild Pokémon from your **Favorites (`★`)** list (on by default, toggled right inside the Radar **Favorites `★`** popover and mobile `★` tab).
+  - **Red Alpha Den Arrow (`α`, `136px`)** — optional (`Alt+A` / `α` button), now displays a clear **`α`** badge next to distance and `· LIVE` inside spawn range.
+  - Automatic angle separation keeps pills readable when multiple arrows point in a similar direction.
+- **Instant Shiny Overwrite Cleanup**:
+  - Deduplicated `activeShinyIds` / `activeFavIds` by canonical mob ID (`row[0]`) in `page-hook.js` so remote player updates overwriting a local shiny immediately clear the arrow (no 8-second ghost arrow).
+  - `MAIN`-world O(1) favorite filtering via `ph:setFavoriteDexes` keeps overhead at zero.
+- **Tiered Toast Reminders (5 Locales)**:
+  - Boss/alpha/elite shinies keep the bright shimmering **`+1 Mega DNA`** toast & chime; regular wild shinies (`7s`) and nearby favorites (`6.5s`) show soft, silent reminder toasts (click-to-focus).
 
 ## What's New in `v1.6.2-beta`
 - **Heatran & Galarian Birds DPS Fixes**:
@@ -89,7 +101,7 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 - **Alpha Arrow & Shiny Mega-DNA Alerts**: Added toggleable on-screen **Alpha Arrow** (`Alt+A`, Radar header & popup `Radar` tab, default **OFF**) pointing to the nearest un-killed den across all 25 dens (21 main + 4 Dead Zone at `[3170, 3150]`) with live distance & `LIVE` spawn-radius highlight (`≤30m`). Added passive `wo` bitmask tracking for shiny Mega-DNA ranks (`alfa`, `raro`, `jefe`, `mini`, `raid`) with shimmering **Shiny** toast alerts (species name, `Lv.`, `HP%`, distance, click-to-focus arrow) and updated **Loot** cards/tooltips to show `Shiny (last hit): +1 Mega DNA` on Alpha, Rare Elite, and Zone Boss.
 
 ## How to Install (30 seconds)
-1. Download **`pokehorde-dps-v1.6.2-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
+1. Download **`pokehorde-dps-v1.6.3-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
 2. Open `chrome://extensions` and enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder, then open `https://pokehorde.com`.
 
