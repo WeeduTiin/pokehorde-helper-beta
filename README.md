@@ -4,8 +4,8 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 
 - **Download & Showcase:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/beta
 - **Privacy Policy:** https://pokehorde-dps-relay.pokehordehelper.workers.dev/privacy
-- **Latest Beta:** `v1.6.1-beta` (`pokehorde-dps-v1.6.1-beta.zip`, `186471` bytes)
-- **SHA-256:** `2bbe6df9318c8a3fedbf00b353ddd56de7dcf475b5dddc5de87eb862ff44cc09`
+- **Latest Beta:** `v1.6.2-beta` (`pokehorde-dps-v1.6.2-beta.zip`, `188465` bytes)
+- **SHA-256:** `e1f102d70a826e082705de4ce03b31bed6e6fbd1f55a13ea1aeaab91d4aaf4e7`
 
 ## Features
 - **Expedition Boss DPS Meter**:
@@ -29,6 +29,19 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
   - Clean SVG crown sprites, optional Web Audio alert sound, and `Zone · Biome` display (no raw coordinates).
   - Once-per-session notification when a favorited Pokémon is in the active rotation.
 - **5 Languages**: `EN`, `RU`, `ES`, `PT`, `DE`.
+
+## What's New in `v1.6.2-beta`
+- **Heatran & Galarian Birds DPS Fixes**:
+  - Added `RTCDataChannel` send/receive interception in `page-hook.js` (catches `t: 'h'` hits inside WebRTC groups) and incoming `fixedRemoteHit` tracking over both `WebSocket` and `RTCDataChannel`.
+  - Fixed **host** damage attribution (`self: true` without outgoing `t: 'h'`): computes `deltaHP − remoteHits` scaled by `REPARTO` (`[1, 0.75, 0.5, 0.35]`) × combo (`×1.2`) × stun (`×1.25`), guarded by recent player actions so walking past never adds false damage.
+  - Applied `REPARTO` estimation for **guests** based on active attackers/peers and capped synced total damage at `totalDealt`.
+  - Enabled **Party Sync** (`syncBossRoom: {world}:fixed:{id}:{maxHp}`) and peer merging into the leaderboard for Heatran and Galarian Birds.
+  - Fixed **`Last Boss`** saving on defeat (`hp <= 0` / `wd`) and idle timeout, retaining `isFixedBoss` layout (clean 1-column summary without empty skill breakdown).
+- **Combined Update Notifications**:
+  - Single 6h `versionCheckCache` powers: **`NEW`** toolbar badge (cleared on update), one-time in-game toast (18s, dismissible per version), and persistent clickable popup banner linking to `/beta` (Light & Dark theme + 5 locales).
+- **Telemetry-Driven DPS Fixes**:
+  - Rejected residual Poison DoT ticks (`<0.55×` baseline) from single-projectile LMB `emaTick` calibration.
+  - Stripped variant element suffixes (`+`, `~`) from `elem` while preserving exact `elemKey` skill lookup (`fairy+`, `fairy~`, `psychic+`).
 
 ## What's New in `v1.6.1-beta`
 - **Expedition Patch `2026-12-26` (`app.min.js?v=e5eecb4cac`)**:
@@ -76,7 +89,7 @@ Official Beta Releases repository for **PokéHorde Helper** — a strictly read-
 - **Alpha Arrow & Shiny Mega-DNA Alerts**: Added toggleable on-screen **Alpha Arrow** (`Alt+A`, Radar header & popup `Radar` tab, default **OFF**) pointing to the nearest un-killed den across all 25 dens (21 main + 4 Dead Zone at `[3170, 3150]`) with live distance & `LIVE` spawn-radius highlight (`≤30m`). Added passive `wo` bitmask tracking for shiny Mega-DNA ranks (`alfa`, `raro`, `jefe`, `mini`, `raid`) with shimmering **Shiny** toast alerts (species name, `Lv.`, `HP%`, distance, click-to-focus arrow) and updated **Loot** cards/tooltips to show `Shiny (last hit): +1 Mega DNA` on Alpha, Rare Elite, and Zone Boss.
 
 ## How to Install (30 seconds)
-1. Download **`pokehorde-dps-v1.6.1-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
+1. Download **`pokehorde-dps-v1.6.2-beta.zip`** from the [Releases](https://github.com/WeeduTiin/pokehorde-helper-beta/releases) page and unzip it into any folder.
 2. Open `chrome://extensions` and enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder, then open `https://pokehorde.com`.
 
